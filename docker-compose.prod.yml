@@ -1,5 +1,7 @@
 services:
   api:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 2g
     build:
       context: .
       dockerfile: ./Dockerfile
@@ -19,6 +21,8 @@ services:
       - SESSION_SECRET=super_secret_session_key_change_me_in_production_please
 
   web:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 1g
     build:
       context: .
       dockerfile: ./Dockerfile
@@ -31,6 +35,8 @@ services:
       - API_PROXY_TARGET=http://api:8911
 
   db:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 1g
     image: postgres:16-bookworm
     environment:
       POSTGRES_USER: redwood
@@ -48,6 +54,8 @@ services:
   # docker compose -f ./docker-compose.prod.yml run --rm -it console /bin/bash
   # ```
   console:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 4g
     user: root
     build:
       context: .
