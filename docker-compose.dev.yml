@@ -1,5 +1,7 @@
 services:
   redwood:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 8g
     build:
       context: .
       dockerfile: ./Dockerfile
@@ -23,6 +25,8 @@ services:
       - REDWOOD_API_HOST=0.0.0.0
 
   db:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 1g
     image: postgres:16-bookworm
     environment:
       POSTGRES_USER: redwood
@@ -41,6 +45,8 @@ services:
   # root@...:/home/node/app# yarn rw prisma migrate dev
   # ```
   console:
+    # A ceiling, not yet measured: a container with none can take the whole machine.
+    mem_limit: 4g
     user: root
     build:
       context: .
